@@ -1,0 +1,108 @@
+{
+  "single_turn": [
+    {
+      "id": "st_01",
+      "query": "project manager remote jobs",
+      "expected_locations": ["remote"],
+      "should_have_matches": true
+    },
+    {
+      "id": "st_02",
+      "query": "web developer jobs in USA",
+      "expected_locations": ["usa"],
+      "should_have_matches": true
+    },
+    {
+      "id": "st_03",
+      "query": "marketing specialist roles",
+      "expected_roles": ["marketing"],
+      "should_have_matches": true
+    },
+    {
+      "id": "st_04",
+      "query": "sales associate remote",
+      "expected_locations": ["remote"],
+      "should_have_matches": true
+    },
+    {
+      "id": "st_05",
+      "query": "systems administrator jobs",
+      "expected_roles": ["systems administrator"],
+      "should_have_matches": true
+    }
+  ],
+  "multi_turn": [
+    {
+      "id": "mt_01",
+      "turn1": "Show me project manager jobs",
+      "turn2": "Only remote, no USA",
+      "expected_locations_turn2": ["remote"],
+      "expected_excluded": ["usa"],
+      "should_have_matches_turn2": true
+    },
+    {
+      "id": "mt_02",
+      "turn1": "I'm looking for customer service jobs",
+      "turn2": "Remote only",
+      "expected_locations_turn2": ["remote"],
+      "should_have_matches_turn2": true
+    },
+    {
+      "id": "mt_03",
+      "turn1": "Find marketing jobs",
+      "turn2": "USA only",
+      "expected_locations_turn2": ["usa"],
+      "should_have_matches_turn2": true
+    },
+    {
+      "id": "mt_04",
+      "turn1": "Show me web developer roles",
+      "turn2": "Remote or USA only",
+      "expected_locations_turn2": ["remote", "usa"],
+      "should_have_matches_turn2": true
+    },
+    {
+      "id": "mt_05",
+      "turn1": "Customer service jobs",
+      "turn2": "USA only",
+      "expected_locations_turn2": ["usa"],
+      "should_have_matches_turn2": true
+    }
+  ],
+  "edge": [
+    {
+      "id": "ed_01",
+      "query": "Show me jobs on Mars",
+      "expected_locations": [],
+      "should_have_matches": false,
+      "description": "impossible location"
+    },
+    {
+      "id": "ed_02",
+      "query": "CEO role with PHP and COBOL only, no Python, remote, Bengaluru",
+      "expected_excluded": ["python"],
+      "should_have_matches": false,
+      "description": "contradictory constraints"
+    },
+    {
+      "id": "ed_03",
+      "query": "Junior neurosurgeon positions entry level",
+      "should_have_matches": true,
+      "description": "role not in dataset - returns approximate matches"
+    },
+    {
+      "id": "ed_04",
+      "query": "Paid internship in Bengaluru, exclude unpaid roles",
+      "expected_excluded": ["unpaid"],
+      "should_have_matches": false,
+      "description": "negative constraint with impossible location"
+    },
+    {
+      "id": "ed_05",
+      "query": "software developer jobs",
+      "expected_roles": ["software developer", "software engineer", "web developer"],
+      "should_have_matches": true,
+      "description": "broad software query should return results"
+    }
+  ]
+}
